@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <title>Receptionist Dashboard</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+
+<body>
+
+  <%- include('partials/header') %>
+
+    <section id="contact" class="contact">
+      <h1 class="heading">Receptionist Dashboard</h1>
+      <h3 class="title">
+        <p style="text-align:right;">Welcome, <strong>
+            <%= username %>
+          </strong> | <a href="/logout">Logout</a></p>
+      </h3>
+      <div class="receprow">
+
+        <div class="images">
+          <table>
+            <thead>
+              <tr>
+                <th>Token</th>
+                <th>Name</th>
+                <th>Age</th>
+                <th>Consult</th>
+                <th>Prescription</th>
+                <th>Charges</th>
+              </tr>
+            </thead>
+            <tbody>
+              <% patients.forEach(patient=> { %>
+                <tr>
+                  <td>
+                    <%= patient.token %>
+                  </td>
+                  <td>
+                    <%= patient.name %>
+                  </td>
+                  <td>
+                    <%= patient.age %>
+                  </td>
+                  <td>
+                    <%= patient.doctor %>
+                  </td>
+                  <td>
+                    <%= patient.prescription %>
+                  </td>
+                  <td>₹<%= patient.charges %>
+                  </td>
+                </tr>
+                <% }) %>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="recepform-container">
+
+          <form action="/add-patient" method="POST" enctype="multipart/form-data">
+            <label>Token: <strong>
+                <%= tokenCounter %>
+              </strong></label><br>
+            <input type="hidden" name="token" value="<%= tokenCounter %>" />
+            <input type="text" placeholder="Your full name here" name="name" id="" required>
+            <input type="number" name="age" placeholder="Your age here" required>
+            <!-- <input type="text" placeholder="Your consulting doctor Ex. Orthopedic/Gynaecologist" name="doctor" id=""
+              required> -->
+            <select name="doctor" required>
+              <option value="">Select Doctor</option>
+              <option value="Pulmonologist">Pulmonologist</option>
+              <option value="Gynaecologist">Gynaecologist</option>
+              <option value="Cardiologist">Cardiologist</option>
+              <option value="Dermatologist">Dermatologist</option>
+              <option value="Orthopedic">Orthopedic</option>
+            </select>
+            <input type="file" name="prescription" accept=".pdf,.jpg,.png" required>
+            <input type="number" name="charges" value="600" readonly required>
+            <input type="number" placeholder="Your contact number here" name="phone" id="" required>
+            <button type="submit">Generate Token</button>
+          </form>
+        </div>
+      </div>
+
+    </section>
+    <%- include('partials/footer') %>
+</body>
+
+</html>

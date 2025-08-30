@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <title>Clinic Login</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+
+<body>
+  <%- include('partials/header') %>
+
+    <section id="contact" class="contact">
+
+      <h1 class="heading">contact us</h1>
+      <h3 class="title">you can talk to us any times,</h3>
+
+      <div class="row">
+
+        <!-- form images  -->
+        <div class="images">
+          <img src="./images/form.png" alt="">
+        </div>
+
+        <div class="form-container">
+
+          <form action="/loginrole" method="POST">
+            <input type="text" name="username" placeholder="Username Here" required />
+            <input type="text" name="password" placeholder="Password Here" required />
+            <select name="role" required>
+              <option value="">Select Role</option>
+              <option value="doctor">Doctor</option>
+              <option value="receptionist">Receptionist</option>
+            </select>
+            <button type="submit">Login</button>
+          </form>
+        </div>
+      </div>
+
+    </section>
+    <%- include('partials/footer') %>
+</body>
+
+
+</html>
